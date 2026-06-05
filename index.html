@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Controls the Story?</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f5f1ea;
+  color:#243447;
+  line-height:1.7;
+}
+.wrap{max-width:1050px;margin:auto;padding:22px;}
+.hero{
+  background:linear-gradient(135deg,#273c75,#8e44ad,#c0392b);
+  color:white;
+  text-align:center;
+  padding:38px 28px;
+  border-radius:24px;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.hero .icons{font-size:48px;margin-bottom:10px;}
+.hero h1{font-size:38px;margin:0 0 10px;}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:24px;
+  margin:24px 0;
+  box-shadow:0 5px 16px rgba(0,0,0,.11);
+  border-left:9px solid #8e44ad;
+}
+.note{background:#fff7dc;border-left-color:#d39b16;}
+.soc{background:#eaf7f5;border-left-color:#159786;}
+.case{border-left-color:#c0392b;}
+h2,h3{margin-top:0;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.choice,.mini{
+  background:#f7f4fb;
+  border:2px solid #ddd;
+  border-radius:18px;
+  padding:17px;
+}
+.choice{
+  cursor:pointer;
+  transition:.2s;
+}
+.choice:hover{
+  transform:scale(1.02);
+  background:#eadff7;
+}
+button{
+  background:#273c75;
+  color:white;
+  border:none;
+  padding:13px 18px;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+button:hover{background:#192a56;}
+.reveal{
+  display:none;
+  margin-top:15px;
+  padding:18px;
+  border-radius:18px;
+  background:#eef9f7;
+  border-left:7px solid #159786;
+}
+.meterBox{
+  background:#f2f2f2;
+  border-radius:999px;
+  overflow:hidden;
+  height:30px;
+  margin:14px 0;
+}
+.meter{
+  height:30px;
+  width:50%;
+  background:linear-gradient(90deg,#159786,#f1c40f,#c0392b);
+  transition:.4s;
+}
+.slider{
+  width:100%;
+}
+.fact{
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:16px;
+  padding:14px;
+  margin:10px 0;
+}
+.tag{
+  display:inline-block;
+  background:#eaf7f5;
+  color:#176f66;
+  padding:7px 11px;
+  border-radius:999px;
+  margin:4px;
+  font-weight:bold;
+}
+textarea{
+  width:100%;
+  min-height:100px;
+  border:2px solid #ccc;
+  border-radius:16px;
+  padding:12px;
+  font-size:15px;
+  font-family:Arial, Helvetica, sans-serif;
+}
+.footer{text-align:center;color:#666;font-size:14px;padding:25px;}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="icons">📰 ⚖️ 🎭 📱</div>
+  <h1>Who Controls the Story?</h1>
+  <p><strong>Social Construction and the Court of Public Opinion</strong></p>
+  <p>A jury may decide legal guilt, but society often decides reputation.</p>
+</div>
+
+<div class="card note">
+  <h2>Before You Begin</h2>
+  <p>This activity does not ask students to decide guilt or innocence. Instead, it asks students to examine how public opinion is socially constructed through media, evidence, emotion, identity, celebrity, gender, law, and culture.</p>
+</div>
+
+<div class="card soc">
+  <h2>🧠 Sociology Concept</h2>
+  <p><strong>Social construction of reality</strong> means people create shared meanings about events. The same case can be interpreted in different ways depending on what information people see, who they trust, and what social groups shape their beliefs.</p>
+  <span class="tag">Social Construction</span>
+  <span class="tag">Deviance</span>
+  <span class="tag">Media Framing</span>
+  <span class="tag">Labeling Theory</span>
+  <span class="tag">Social Control</span>
+</div>
+
+<div class="card">
+  <h2>🔎 How Public Opinion Forms</h2>
+  <div class="grid">
+    <div class="mini">1. <strong>Event</strong><br>A person is accused of something.</div>
+    <div class="mini">2. <strong>Framing</strong><br>Media, lawyers, fans, and critics explain what happened.</div>
+    <div class="mini">3. <strong>Belief</strong><br>People decide which version feels believable.</div>
+    <div class="mini">4. <strong>Label</strong><br>Hero, victim, villain, criminal, survivor, liar, or misunderstood person.</div>
+  </div>
+</div>
+
+<div class="card case">
+  <h2>🎤 Case Study One: Michael Jackson</h2>
+  <p>Michael Jackson was acquitted of criminal charges in 2005, but public opinion remained divided. Click each perspective to see how different groups may construct different realities.</p>
+
+  <div class="grid">
+    <div class="choice" onclick="showReveal('mjFan')">🧸 <strong>Fan Perspective</strong><br>Childlike, generous, misunderstood, connected to children through innocence.</div>
+    <div class="choice" onclick="showReveal('mjPros')">⚠️ <strong>Prosecution Perspective</strong><br>Boundary concerns, grooming claims, power imbalance, abuse allegations.</div>
+    <div class="choice" onclick="showReveal('mjMedia')">📺 <strong>Media Perspective</strong><br>Celebrity spectacle, headlines, emotional reactions, public fascination.</div>
+    <div class="choice" onclick="showReveal('mjSoc')">🧠 <strong>Sociologist Perspective</strong><br>How do fame, power, childhood, evidence, and media shape belief?</div>
+  </div>
+
+  <div id="mjFan" class="reveal">Fans may emphasize Jackson’s public identity as a childlike entertainer and humanitarian. Sociologically, this shows how admiration and emotional connection can influence credibility.</div>
+  <div id="mjPros" class="reveal">The prosecution narrative focused on alleged abuse, power, access, and boundaries. Sociologically, this connects to deviance, law, and social control.</div>
+  <div id="mjMedia" class="reveal">Media coverage can simplify complicated cases into symbols: monster, genius, victim, liar, or legend. These labels shape public opinion.</div>
+  <div id="mjSoc" class="reveal">A sociologist does not begin with “Who do I like?” but with “How did people come to believe this version of reality?”</div>
+</div>
+
+<div class="card case">
+  <h2>🎬 Case Study Two: Johnny Depp and Amber Heard</h2>
+  <p>This case became a major public opinion event because people watched clips, memes, testimony, and commentary online.</p>
+
+  <button onclick="changeOpinion(15)">Sympathetic social media clip +15</button>
+  <button onclick="changeOpinion(-15)">Damaging testimony -15</button>
+  <button onclick="changeOpinion(10)">Celebrity support +10</button>
+  <button onclick="changeOpinion(-10)">Past negative reputation -10</button>
+  <button onclick="resetOpinion()">Reset</button>
+
+  <h3>Public Support Meter</h3>
+  <div class="meterBox"><div id="meter" class="meter"></div></div>
+  <p id="meterText"><strong>Public Support:</strong> 50%</p>
+
+  <div class="reveal" style="display:block;">
+    <strong>Sociology Reveal:</strong> Notice how public opinion can move based on presentation, emotion, selective evidence, and group influence. The facts may be complex, but public opinion often forms quickly.
+  </div>
+</div>
+
+<div class="card case">
+  <h2>👩‍👧‍👦 Case Study Three: Andrea Yates</h2>
+  <p>Andrea Yates was first convicted, but a later jury found her not guilty by reason of insanity. This case helps students explore criminal deviance, mental illness, motherhood expectations, religion, and law.</p>
+
+  <div class="grid">
+    <div class="choice" onclick="showReveal('criminal')">⚖️ Criminal Deviance Frame</div>
+    <div class="choice" onclick="showReveal('mental')">🏥 Mental Illness Frame</div>
+    <div class="choice" onclick="showReveal('mother')">👩 Motherhood Norms Frame</div>
+    <div class="choice" onclick="showReveal('law')">📜 Legal Reality Frame</div>
+  </div>
+
+  <div id="criminal" class="reveal">Some people focus on planning, harm, and responsibility. This reflects how society defines certain behaviors as criminally deviant.</div>
+  <div id="mental" class="reveal">Others focus on psychosis, delusions, and whether she understood reality at the time. This shifts the frame from punishment to mental health.</div>
+  <div id="mother" class="reveal">Because motherhood is surrounded by strong cultural expectations, this case also created shock, stigma, and moral judgment.</div>
+  <div id="law" class="reveal">The legal question was not simply whether the act occurred, but whether she met the legal standard for insanity.</div>
+</div>
+
+<div class="card">
+  <h2>📰 Media Framing Simulator</h2>
+  <p>Read the headlines below. The event is the same, but the framing changes.</p>
+
+  <div class="grid">
+    <div class="choice" onclick="headline('A respected community leader faces allegations. This headline may create sympathy or hesitation.')">“Beloved Community Leader Faces Allegations”</div>
+    <div class="choice" onclick="headline('A dangerous predator is finally caught. This headline suggests guilt before trial.')">“Dangerous Predator Finally Caught”</div>
+    <div class="choice" onclick="headline('Police are investigating claims. This headline is more neutral and cautious.')">“Police Investigating Claims”</div>
+    <div class="choice" onclick="headline('Troubled celebrity accused again. This headline uses reputation to shape interpretation.')">“Troubled Celebrity Accused Again”</div>
+  </div>
+
+  <div id="headlineReveal" class="reveal"></div>
+</div>
+
+<div class="card soc">
+  <h2>🏛️ Court of Law vs. Court of Public Opinion</h2>
+  <div class="grid">
+    <div class="mini">
+      <h3>Court of Law</h3>
+      <p>Evidence, rules, due process, judge, jury, burden of proof, legal verdict.</p>
+    </div>
+    <div class="mini">
+      <h3>Court of Public Opinion</h3>
+      <p>Emotion, media, reputation, social groups, comments, memes, identity, public judgment.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card note">
+  <h2>✍️ Final Reflection</h2>
+  <p>Choose one case from this page. How did media, law, reputation, social class, gender, mental illness, celebrity, or social groups shape public opinion?</p>
+  <textarea placeholder="Write your reflection here..."></textarea>
+</div>
+
+<div class="footer">
+  SOC-210 Interactive Sociology Page | Social Construction of Reality and Public Opinion
+</div>
+
+</div>
+
+<script>
+function showReveal(id){
+  const box = document.getElementById(id);
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+let support = 50;
+
+function changeOpinion(amount){
+  support += amount;
+  if(support > 100) support = 100;
+  if(support < 0) support = 0;
+  document.getElementById("meter").style.width = support + "%";
+  document.getElementById("meterText").innerHTML = "<strong>Public Support:</strong> " + support + "%";
+}
+
+function resetOpinion(){
+  support = 50;
+  document.getElementById("meter").style.width = "50%";
+  document.getElementById("meterText").innerHTML = "<strong>Public Support:</strong> 50%";
+}
+
+function headline(text){
+  const box = document.getElementById("headlineReveal");
+  box.style.display = "block";
+  box.innerHTML = "<strong>Sociology Reveal:</strong> " + text + "<br><br>The facts did not change. The framing changed.";
+}
+</script>
+
+</body>
+</html>
